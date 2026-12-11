@@ -62,3 +62,7 @@ Stage 1 完了 40 件から Terminal 最大 signed margin、正違反二乗和�
 計算は有限格子・モデル上であり、連続周波数保証ではない。仮定した Q と固定 S2P のもとでの external-port 性能であり、SRF、Q(f)、実際の結合、EM、製造公差、実測、物理実装は未検証。Phase 3 や正式 RF 条件への昇格はない。CI PASS と独立レビュー、科学的採否は別判断。
 
 参照・49 Job の取得済み証拠は `select.py`／`summarize.py` で RF forward を追加せず照合。原 raw 1089 ファイルのサイズ・SHA を再読込し、`compact.py` による再集計結果の一致を確認。実行前の TRF 関連 unittest（8 + 3 + 20件、重複含む）、実行後の `test_issue458_profile.py`（5件）と `test_issue527_plan_inputs.py`（4件）は PASS。`test_generate_develop_inputs.py` の名前では 0 件であり PASS として数えない。CI・PR 状態は handoff に記載する。
+
+## ローカル未追跡コピーの整理（2026-12-09）
+
+ユーザー依頼により、この checkout 内の未追跡 `reference.json` と `stage1-audit.json`〜`stage3-audit.json` を削除した。削除前に、それぞれの内容が追跡済み `.json.gz` の展開内容と完全一致することを確認済み。圧縮済み証拠は保持されている。別保存先 `/home/user/src/issue529-persistent-raw/` の raw/checkpoint 群は今回の削除対象外。

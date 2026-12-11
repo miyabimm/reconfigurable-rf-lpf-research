@@ -8,7 +8,7 @@
 
 ## 固定対象と方法
 
-- 計時実装を揃えたbaseline `ea01eb9eb530ef11a82609414696c7f08305d4e8`（永続参照 `origin/issue-521-timing-base`）、C+D1 `e08c8097587d51e2036ead09f2816d5e9a1e2113`。計時以外の実装差は `model.py` のC/D式とその例外処理・対応テスト。#519 A+B、forward、4複素S感度、固定gridとRunner契約を維持。計時commit前の比較対象はbaseline `7957fd60`、C+D1 `4d3def8f`。先行計時版 `77c8fc5c` / `e5513a42` でも同様の診断を実施。
+- 計時実装を揃えたbaseline `ea01eb9eb530ef11a82609414696c7f08305d4e8`（永続参照 `benchmark/issue-521-timing-base`）、C+D1 `e08c8097587d51e2036ead09f2816d5e9a1e2113`。計時以外の実装差は `model.py` のC/D式とその例外処理・対応テスト。#519 A+B、forward、4複素S感度、固定gridとRunner契約を維持。計時commit前の比較対象はbaseline `7957fd60`、C+D1 `4d3def8f`。先行計時版 `77c8fc5c` / `e5513a42` でも同様の診断を実施。
 - 各固定commitの清潔なworktreeから標準 `scripts/run_rf_search.py develop` を直接起動。trial RF-T010 effective SHA `d50e6c9fef3e41b8258c00cbd14436a3bcb1d84444d50cf4a445ccf5d288e417`、固定5000 forward、28別区間、6設定、Search 70 / Terminal 476点、TRF exact、terminal MNA 2点。入力manifest SHA `b1aecd560566cf57364c73fffc43d85a03af4ea08386a79e958170f06edd8db4`。Plan/source SHA・各runの選択vector、checkpoint、計時region、個別時刻とCPU状況は [`deep_results_final.json`](deep_results_final.json)。旧計時版は [`deep_results.json`](deep_results.json)。
 - 代表seed 1001/1010/1020 × 3 cycle × 2版 × plain/deep、加えて1001各版・各modeのwarmup 4 job。順序はseed/cycleごとに反転し各1 jobずつ実行。Python 3.12.15、NumPy 2.5.4、SciPy 1.18.1、WSL2/glibc 2.39、Ryzen 7 PRO 4750G、CPU affinity `[0]`、OpenBLAS/OMP/MKL各1。CPU周波数・温度はWSLから取得不可、host負荷やスケジューリングは制御不能。結果は有限の観測。
 - plain/deepは各版・各seedで科学的結果（wall/cpuフィールドを除いたresult）、checkpoint全ファイルSHA、消費・停止・選択vectorが反復間も一致。各jobはRF 5001 forward / 350476 samples（5000 search + terminal）、MNA 2点、予算停止、terminal MNA pass。旧20 seedの元結果とも各seed/版のstep・terminalが一致。異なる版間では探索軌跡・restart数・選択結果は異なり得る。
